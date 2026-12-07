@@ -15,15 +15,14 @@
 <p align="center">
   The Windows port of <a href="https://github.com/f/textream"><strong>Textream</strong></a>
   by <a href="https://fka.dev">Fatih Kadir Akın</a>,
-  ported to Windows by <a href="https://x.com/CRTkafa">CRTkafa</a>,
-  with Turkish speech recognition added in this repository
+  made by <a href="https://x.com/CRTkafa">CRTkafa</a> and <a href="https://x.com/vebaban_">Emrah</a>
 </p>
 
-> 🇹🇷 **Türkçe:** Bu depo, [Fatih Kadir Akın](https://github.com/f)'ın macOS
-> uygulaması [Textream](https://github.com/f/textream)'in
-> [CRTkafa](https://x.com/CRTkafa) tarafından yapılan Windows portunu temel alır
-> ve ona Türkçe konuşma tanıma desteği ekler. Sesli takip (Word Tracking)
-> modunda Türkçe metinler artık kelime kelime izlenir.
+> 🇹🇷 **Türkçe:** Textream for Windows, [Fatih Kadir Akın](https://github.com/f)'ın
+> macOS uygulaması [Textream](https://github.com/f/textream)'in Windows sürümüdür.
+> Windows portunu [CRTkafa](https://x.com/CRTkafa), Türkçe konuşma tanımayı
+> [Emrah](https://x.com/vebaban_) yaptı; proje artık ikisinin. Sesli takip
+> (Word Tracking) modunda Türkçe metinler kelime kelime izlenir.
 
 ---
 
@@ -307,6 +306,9 @@ name listed in the file `WAYBETTER_FORBIDDEN_TERMS` points at, is still in it.
 Reviewed false positives live in `privacy-allowlist.txt`. It needs CMake and
 7-Zip, and only an installer that passed is published.
 
+`WAYBETTER_RELEASE_CHECK` names the scanner command when it is not the CLI's
+own `privacy-scan`.
+
 Run the test suite:
 
 ```bash
@@ -362,9 +364,13 @@ icon with his blessing. The cue syntax, the three guidance modes, and the
 approach to word tracking are all his design.
 
 - Original macOS app: [github.com/f/textream](https://github.com/f/textream)
-- Windows port: [CRTkafa](https://x.com/CRTkafa) —
+- Textream for Windows: [CRTkafa](https://x.com/CRTkafa) and
+  [Emrah](https://x.com/vebaban_), at
   [git.crt.fyi/CRT/textream-windows](https://git.crt.fyi/CRT/textream-windows)
-- Turkish speech recognition: [Emrah](https://github.com/veysiemrah)
+  - Windows port: [CRTkafa](https://x.com/CRTkafa)
+  - Turkish speech recognition: [Emrah](https://x.com/vebaban_) — first
+    published in his repository,
+    [github.com/veysiemrah/textream-windows](https://github.com/veysiemrah/textream-windows)
 
 Speech recognition uses [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) by
 the k2-fsa team, with streaming models published by

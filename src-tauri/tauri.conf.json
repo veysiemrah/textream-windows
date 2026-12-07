@@ -61,7 +61,7 @@
       "runtime/sherpa-onnx-c-api.dll": "sherpa-onnx-c-api.dll",
       "runtime/sherpa-onnx-cxx-api.dll": "sherpa-onnx-cxx-api.dll"
     },
-    "copyright": "Copyright (c) 2026 CRTkafa",
+    "copyright": "Copyright (c) 2026 CRTkafa and Emrah",
     "shortDescription": "Teleprompter for Windows",
     "longDescription": "A free Windows teleprompter with real-time word tracking, classic auto-scroll and voice-activated scrolling. Everything runs on-device.",
     "windows": {
