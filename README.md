@@ -27,9 +27,9 @@
 
 ---
 
-> **v1.0.** All three guidance modes work end to end. Speech recognition
+> **v1.3.** All three guidance modes work end to end. Speech recognition
 > covers several languages, Turkish included — see
-> [Languages](#languages).
+> [Languages](#languages). See [What's new in 1.3](#whats-new-in-13).
 
 <p align="center">
   <img src="docs/screenshots/editor.png" alt="The Textream editor, with a script loaded and the transport dock showing Word Tracking, Classic and Voice-Activated modes" width="700">
@@ -73,6 +73,46 @@ What carries over is the product and the algorithms, reimplemented in Rust.
 | Overlay home | Dynamic Island under the notch | pill on the top edge — see below |
 | Speech engine | Apple's recogniser, dozens of languages | sherpa-onnx, a handful of downloadable models |
 | Extras | Sidecar, PowerPoint import, remote view, mirror output | out of scope — see below |
+
+## What's new in 1.3
+
+Most of these follow fixes and features from the macOS app's own pull
+requests, reimplemented here.
+
+**Following the presenter**
+
+- Jumping to a word or pausing ignores speech from before the jump, so tracking
+  no longer snaps back to where you were.
+- Skip a sentence and tracking picks you back up further on; re-read a line and
+  it follows you back.
+- Voice-Activated mode measures speech against the room's noise floor instead
+  of a fixed level, so a fan or air conditioning no longer keeps it scrolling.
+- A microphone that fails to open is reported, and one that drops out
+  mid-take is reopened.
+- In Classic and Voice-Activated, the script stays up when the scroll reaches
+  the end instead of closing.
+
+**Placements**
+
+| Placement | What it is |
+|---|---|
+| Top centre | The pill on the top edge, near the webcam |
+| Floating window | Move and resize it anywhere, up to 1200 px wide; its place is remembered |
+| Fullscreen | Fills the display; text size and side margins are set from the screen and adjustable |
+| Strip above the taskbar | Controls only — Stop, Hold/Resume and Mute, with progress. It always takes clicks, whatever the click-through setting |
+
+**Reading**
+
+- The script's own line breaks are kept in the prompter.
+- *Reading line* puts the current line a third of the way down or centred.
+- Cues can be dimmed or brightened, from dim to bright.
+- *Keep the screen awake while prompting* stops the display sleeping mid-take.
+- **Ctrl+Enter** in the editor starts a take.
+
+**Opening scripts**
+
+The open dialog takes Markdown (`.md`) and plain text (`.txt`) as well as
+`.textream` — see [Script files](#script-files).
 
 ## Design decisions
 
@@ -205,6 +245,12 @@ each former page separated by a blank line. Nothing is dropped — a script
 written on a Mac with several pages still opens here in full, just without the
 page boundaries.
 
+Markdown and plain-text files open as scripts too, so a talk kept in a notes
+app needs no copying. Markdown keeps what is read aloud and drops the
+formatting — heading marks, emphasis, link URLs, images, code blocks, comments
+and frontmatter — and a horizontal rule becomes a paragraph break. Plain text
+is read as it is. Saving always writes `.textream`.
+
 The script itself is always autosaved as part of your settings, so `.textream`
 files are for moving a script between machines or sharing it with someone
 else, not the only copy of anything.
@@ -287,7 +333,13 @@ cargo test --workspace
 - [x] Closes to the tray instead of quitting; a second launch refocuses it
 - [x] A toast when a shortcut-triggered start fails with the window hidden
 - [x] A crash log, since a release build has no console to catch one
+- [x] Skipped-sentence recovery and re-read follow
+- [x] A noise-floor-aware voice gate, and microphone reconnect
+- [x] Movable, resizable floating window; adjustable fullscreen
+- [x] A taskbar strip of Stop, Hold and Mute controls
+- [x] Markdown and plain-text scripts
 - [ ] Update check
+- [ ] A signed installer
 
 ### Deliberately out of scope
 
